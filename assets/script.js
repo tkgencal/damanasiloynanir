@@ -56,6 +56,23 @@ function renderBoard(el) {
     highlights['1,3'] = { cls: 'hl', label: '1' };
     ['1,4', '1,5'].forEach(k => (highlights[k] = { cls: 'hl-step' }));
     highlights['1,7'] = { cls: 'hl', label: '2' };
+  } else if (preset === 'opening') {
+    ['6,0','6,1','6,2','6,3','6,4','6,5','6,6','6,7','5,0','5,1','5,2','5,5','5,6','5,7','4,3','4,4'].forEach(k => (pieces[k] = { color: 'white' }));
+    ['1,0','1,1','1,2','1,3','1,4','1,5','1,6','1,7','2,0','2,1','2,2','2,5','2,6','2,7','3,3','3,4'].forEach(k => (pieces[k] = { color: 'black' }));
+    ['4,3','4,4','3,3','3,4'].forEach(k => (highlights[k] = { cls: 'hl' }));
+    ['5,3','5,4','2,3','2,4'].forEach(k => (highlights[k] = { cls: 'hl-step' }));
+  } else if (preset === 'sacrifice') {
+    pieces['5,3'] = { color: 'white' };
+    pieces['5,4'] = { color: 'white' };
+    pieces['4,3'] = { color: 'white' };
+    pieces['3,3'] = { color: 'black' };
+    pieces['3,5'] = { color: 'black' };
+    pieces['2,6'] = { color: 'black' };
+    highlights['4,3'] = { cls: 'hl-step', label: 'F' };
+    highlights['3,3'] = { cls: 'hl-capture' };
+    highlights['3,5'] = { cls: 'hl-capture' };
+    highlights['2,6'] = { cls: 'hl-capture' };
+    highlights['1,6'] = { cls: 'hl', label: '★' };
   } else if (preset === 'endgame') {
     pieces['1,1'] = { color: 'black', king: true };
     pieces['3,1'] = { color: 'white', king: true };
